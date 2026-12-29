@@ -1,132 +1,132 @@
 # dsh-session-delete-ng
 
-English · [中文](README.zh.md)
+[English](README.en.md) · 中文
 
-A sidebar session deleter built for **DeepSeek Harness 0.4**. It adds a **Delete session** row to every session's `⋯` menu. After confirmation it calls the DSH 0.4 host deletion API, removing the session together with its subagent sessions, side conversations and local records, then cleans up projection-cache and spill leftovers.
+一个面向 **DeepSeek Harness 0.4** 的侧栏会话删除插件。它在每个会话的 `⋯` 菜单里加一项 **删除会话**，确认后调用 DSH 0.4 的宿主删除接口，一并删掉这条会话的子代理会话、旁路对话和本地记录，并清理投影缓存与 spill 残留。
 
-This project is a rewrite of the 0.4 support introduced by [GTilor/dsh-session-delete](https://github.com/GTilor/dsh-session-delete) (MIT, `dsh-session-delete-lite` 1.1.0): the legacy pre-0.4 JSONL move/recovery path is gone, leaving only the host deletion path — smaller and easier to audit.
+本项目基于 [GTilor/dsh-session-delete](https://github.com/GTilor/dsh-session-delete)（MIT，`dsh-session-delete-lite` 1.1.0）的 0.4 适配思路重写：去掉旧版 DSH 的 JSONL 搬移/恢复逻辑，只保留宿主删除路径，代码更小，更容易审计。
 
-## Compatibility
+## 兼容性
 
-| DSH version | Status |
+| DSH 版本 | 状态 |
 | --- | --- |
-| `0.4.0-rc.1` | ✅ Tested on a real install: the plugin loads, its client enters the boot manifest, and the delete route returns the expected result; 17 regression tests pass |
-| `>=0.4.0-rc.1 <0.5.0` | Supported (declared range) |
-| `<=0.3.x` | ❌ Not supported (keep using `dsh-session-delete-lite@1.1.0` or earlier) |
+| `0.4.0-rc.1` | ✅ 已在本机实测：插件加载、客户端进入启动清单、删除接口返回正确结果；17 项回归测试通过 |
+| `>=0.4.0-rc.1 <0.5.0` | 声明支持 |
+| `<=0.3.x` | ❌ 不支持（请继续用 `dsh-session-delete-lite@1.1.0` 或更早版本） |
 
-> The original `dsh-session-delete-lite@1.0.4` declares support only up to `0.3.x`, so DSH 0.4 refuses to load it with an incompatible-version error. This plugin is the replacement for 0.4.
+> 原来的 `dsh-session-delete-lite@1.0.4` 声明的兼容范围只到 `0.3.x`，在 DSH 0.4 上会被版本校验拒绝加载。本插件是给 0.4 用的替代品。
 
-## Features
+## 功能
 
-- Adds **Delete session** to the `⋯` menu of every sidebar session (the row rendered in DSH's `sidebar.workspaces.session.menu.item` slot).
-- The row is disabled with a reason while the session is running or waiting for user confirmation.
-- The confirmation dialog shows the session title and warns that deletion is permanent. On failure or incomplete cleanup, the reason stays in the dialog and **Retry deletion** is available.
-- On confirm, it:
-  1. Re-checks that the session is idle (running state, pending interaction, queued user messages, `workspace/session-activity` providers);
-  2. Closes the live session opened through the Web controller in this process, releasing its write lock;
-  3. Calls the host `workspaceRegistry.deleteSession(sessionId)`, letting the host remove the session plus its subagent sessions, side conversations, stored records and workspace entries;
-  4. Verifies the stored session and live registration are gone;
-  5. Cleans the `session_projcache` storage-domain entries and `<DSH_HOME>/storages/session_projcache/sessions/*.json`, plus spilled tool results belonging to the session (both the default temp root and a custom `spillStore.root`);
-  6. If the deleted session was the one on screen, switches to a new session in the same workspace.
-- The sidebar refreshes immediately and a **Session deleted** toast appears on success.
-- UI copy follows the DSH language (中文 / English).
+- 侧栏每个会话的 `⋯` 菜单里多一项 **删除会话**（`⋯` 菜单是 DSH 在 `sidebar.workspaces.session.menu.item` 插槽里渲染的那一排）。
+- 会话正在运行或等待用户确认时，该项置灰并提示原因。
+- 确认框单独显示要删除的会话名，并提示不可恢复；失败或清理未完成时，原因留在框内，可直接 **重试删除**。
+- 确认后：
+  1. 再查一次会话是否空闲（运行状态、待处理交互、排队的用户消息、`workspace/session-activity` 提供者）；
+  2. 关闭本进程内通过 Web 控制器打开的活会话，释放写锁；
+  3. 调用宿主 `workspaceRegistry.deleteSession(sessionId)`，由宿主删除该会话及其子代理会话、旁路对话、存储记录和工作区登记；
+  4. 复查会话记录与活会话确实消失；
+  5. 清理 `session_projcache` 的存储域记录与 `<DSH_HOME>/storages/session_projcache/sessions/*.json`，以及 spill 目录里属于该会话的溢出工具结果（默认临时目录和自定义 spill root 都支持）；
+  6. 删除的正是当前正在查看的会话时，自动切到同一工作区的新会话。
+- 侧栏列表立即刷新；删除成功后顶部出现 **会话已删除** 提示。
+- 界面文案自动跟随 DSH 语言（中文 / English）。
 
-## Not supported
+## 不支持的情况
 
-- **Shared storage such as SQLite**: returns 409 with an explanation and keeps the session and its sidebar entry intact.
-- **Deleting a subagent session on its own**: it can only be deleted together with its parent (`WorkspaceSessionDeleteOriginError` is mapped to a readable message).
-- **A write lock held by another process / session still held by another component**: the session is kept and a retryable reason is returned.
-- **Old DSH (< 0.4)**: `engines.dsh` rejects install/load outright.
+- **SQLite 等共享存储**：插件会返回 409 并说明原因，会话与列表登记保持原样。
+- **子代理会话单独删除**：只能随创建它的父会话一起删除（宿主的 `WorkspaceSessionDeleteOriginError` 会映射成可读提示）。
+- **另一个进程持有写锁 / 会话仍被其他组件持有**：保留会话，返回可读原因，结束后可重试。
+- **旧版 DSH（< 0.4）**：`engines.dsh` 会直接拒绝安装/加载。
 
-## Install
+## 安装
 
-### From GitHub (recommended, available now)
+### 从 GitHub 安装（推荐，当前可用）
 
-In DSH: **Plugins → Add plugin**, paste:
+在 DSH 的 **插件 → 添加插件** 里粘贴：
 
 ```text
 github:bingwenwen05-lab/dsh-session-delete-ng
 ```
 
-Or pin a tag:
+或固定到 tag：
 
 ```text
-github:bingwenwen05-lab/dsh-session-delete-ng#v1.0.0
+github:bingwenwen05-lab/dsh-session-delete-ng#v1.0.1
 ```
 
-CLI (on a Web profile):
+命令行（退出桌面版后用 Web profile 示范）：
 
 ```bash
-dsh plugin --profile web add github:bingwenwen05-lab/dsh-session-delete-ng#v1.0.0
+dsh plugin --profile web add github:bingwenwen05-lab/dsh-session-delete-ng#v1.0.1
 ```
 
-### From the release tarball
+### 从 Release 安装包安装
 
-Download `dsh-session-delete-ng-1.0.0.tgz` from [Releases](https://github.com/bingwenwen05-lab/dsh-session-delete-ng/releases) and point **Add plugin** at the local file, or:
+到 [Releases](https://github.com/bingwenwen05-lab/dsh-session-delete-ng/releases) 下载 `dsh-session-delete-ng-1.0.1.tgz`，在 **添加插件** 里填入本地路径，或：
 
 ```bash
-dsh plugin --profile web add ./dsh-session-delete-ng-1.0.0.tgz
+dsh plugin --profile web add ./dsh-session-delete-ng-1.0.1.tgz
 ```
 
 ### npm
 
-`dsh-session-delete-ng` is not yet published to npm; its `package.json` follows the npm package layout. Once published:
+`dsh-session-delete-ng` 目前尚未发布到 npm；`package.json` 已按 npm 包规范写好。发布后可直接：
 
 ```text
 dsh-session-delete-ng
 ```
 
-Refresh the page (or restart DSH) after installing.
+装完刷新页面（或重启 DSH）生效。
 
-### Coexistence with the old plugin
+### 与旧插件共存
 
-If `dsh-session-delete-lite` is still installed, remove or disable it first so two plugins do not add duplicate **Delete session** items:
+如果你还装着 `dsh-session-delete-lite`，请先卸载或禁用它，避免两个插件同时往菜单里加「删除会话」：
 
 ```text
 dsh-session-delete-lite
 ```
 
-## Uninstall
+## 卸载
 
 ```bash
 dsh plugin --profile web remove dsh-session-delete-ng
 ```
 
-## How it works
+## 实现
 
-| File | Role |
+| 文件 | 作用 |
 | --- | --- |
-| `index.js` | Host side. Registers `POST /_dsh-session-delete-ng/delete`, enforces host admission (`auth: 'required'`, falling back to Connection `admit()` when no peer was supplied), checks idleness, closes the live session, calls `workspaceRegistry.deleteSession`, cleans side data and verifies removal. |
-| `web-agents.js` | Wraps the session controller's isolated `agents` registry so the close handle returned by `create` / `resume` / `createFromData` is retained for deletion-time lock release. |
-| `client.js` | Client side. Renders the menu row, confirmation dialog and result toast through the `sidebar.workspaces.session.menu.item` and `shell.overlay` slots. |
-| `cordis.patch.yml` | Bundle patch: isolates the `agents` scope for `session-controller` and inserts `dsh-session-delete-ng/web-agents` plus the main plugin. |
+| `index.js` | 宿主端。注册 `POST /_dsh-session-delete-ng/delete`，校验宿主认证（`auth: 'required'`，没有 peer 时向 Connection 补一次 `admit()`），检查忙闲，关闭活会话，调用 `workspaceRegistry.deleteSession`，清理旁路数据并复查。 |
+| `web-agents.js` | 在隔离的 Cordis 作用域里包装会话控制器的 `agents` 注册表，保留 `create` / `resume` / `createFromData` 返回的关闭句柄，供删除时释放写锁。 |
+| `client.js` | 客户端。通过 `sidebar.workspaces.session.menu.item` 与 `shell.overlay` 插槽渲染菜单项、确认框和结果提示。 |
+| `cordis.patch.yml` | 插件层：为 `session-controller` 隔离 `agents` 作用域，并插入 `dsh-session-delete-ng/web-agents` 与主插件。 |
 
-The route accepts `POST` only; the JSON body must carry a `sessionId` matching `^session-[0-9a-fA-F-]{36}$`. Everything happens locally — no network requests.
+路由只接受 `POST`，请求体必须是 JSON 且 `sessionId` 匹配 `^session-[0-9a-fA-F-]{36}$`。所有删除动作都在本机完成，没有网络请求。
 
-## Tests
+## 测试
 
 ```bash
 npm test
 ```
 
-`test/delete.test.js` uses Node's built-in `node:test` and temp directories to simulate the DSH 0.4 host (`workspaceRegistry.deleteSession`, `sessionPersistence.capabilities`, `sessions`, `storageDomain`, …). It covers:
+`test/delete.test.js` 用 Node 内置的 `node:test` 和临时目录模拟 DSH 0.4 宿主（`workspaceRegistry.deleteSession`、`sessionPersistence.capabilities`、`sessions`、`storageDomain` 等），覆盖：
 
-- host admission rejection and fail-closed behaviour when Connection is missing;
-- non-POST requests, malformed JSON, invalid session ids;
-- deletion through the host API, closing the Web agent, cleaning projection cache and both spill roots without touching sibling sessions;
-- busy sessions (running, pending confirmation, queued input, activity providers);
-- preserving a session held by another component;
-- refusing shared storage and missing host APIs;
-- mapping writer-lock and release-timeout errors;
-- retrying after a partial host deletion;
-- `partial` results when a record reappears or side-data cleanup fails;
-- flushing a new live session before deletion;
-- mutual exclusion of overlapping delete requests for the same session.
+- 宿主准入拒绝 / Connection 缺失时失败关闭；
+- 非 POST、坏 JSON、非法 sessionId；
+- 经宿主 API 删除、关闭 Web agent、清理投影缓存与两种 spill root，兄弟会话不受影响；
+- 忙会话（运行中、待确认、排队消息、activity 提供者）拒绝删除；
+- 其他组件持有会话时保留记录；
+- 共享存储与缺少宿主 API 的拒绝；
+- 写锁冲突、释放超时的错误映射；
+- 宿主部分失败后的重试；
+- 删除后记录重新出现、旁路数据清理失败时返回 `partial`；
+- 新活会话先 flush 再删除；
+- 同一会话并发删除请求互斥。
 
-## License and credits
+## 许可与致谢
 
-MIT. The original design, client copy and parts of the host logic come from [GTilor/dsh-session-delete](https://github.com/GTilor/dsh-session-delete) (author lvguo, MIT). This repository rewrites and trims that work's 1.1.0 for DSH 0.4.
+MIT。原始设计、客户端文案与部分宿主逻辑来自 [GTilor/dsh-session-delete](https://github.com/GTilor/dsh-session-delete)（作者 lvguo，MIT）；本仓库在其 1.1.0 的基础上为 DSH 0.4 重写并精简。
 
-## Listing statement
+## 收录声明
 
-This project authorizes [DSH Plugin](https://dsh-plugin.org/) to list this repository and display its plugin information.
+本项目授权 [DSH Plugin](https://dsh-plugin.org/) 收录本仓库并展示插件信息。

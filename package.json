@@ -1,6 +1,6 @@
 {
   "name": "dsh-session-delete-ng",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "为 DeepSeek Harness 0.4 重写的侧栏会话删除插件：确认后调用宿主删除接口，一并清理子代理会话、投影缓存与 spill 残留。 A sidebar session deleter rebuilt for DeepSeek Harness 0.4, using the host deleteSession API.",
   "type": "module",
   "scripts": {
@@ -49,7 +49,7 @@
     "locale/*.json",
     "icon.svg",
     "README.md",
-    "README.zh.md",
+    "README.en.md",
     "LICENSE"
   ],
   "engines": {
