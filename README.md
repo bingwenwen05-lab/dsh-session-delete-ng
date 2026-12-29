@@ -51,21 +51,21 @@ github:bingwenwen05-lab/dsh-session-delete-ng
 或固定到 tag：
 
 ```text
-github:bingwenwen05-lab/dsh-session-delete-ng#v1.0.1
+github:bingwenwen05-lab/dsh-session-delete-ng#v1.0.2
 ```
 
 命令行（退出桌面版后用 Web profile 示范）：
 
 ```bash
-dsh plugin --profile web add github:bingwenwen05-lab/dsh-session-delete-ng#v1.0.1
+dsh plugin --profile web add github:bingwenwen05-lab/dsh-session-delete-ng#v1.0.2
 ```
 
 ### 从 Release 安装包安装
 
-到 [Releases](https://github.com/bingwenwen05-lab/dsh-session-delete-ng/releases) 下载 `dsh-session-delete-ng-1.0.1.tgz`，在 **添加插件** 里填入本地路径，或：
+到 [Releases](https://github.com/bingwenwen05-lab/dsh-session-delete-ng/releases) 下载 `dsh-session-delete-ng-1.0.2.tgz`，在 **添加插件** 里填入本地路径，或：
 
 ```bash
-dsh plugin --profile web add ./dsh-session-delete-ng-1.0.1.tgz
+dsh plugin --profile web add ./dsh-session-delete-ng-1.0.2.tgz
 ```
 
 ### npm

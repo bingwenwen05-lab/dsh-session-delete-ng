@@ -51,21 +51,21 @@ github:bingwenwen05-lab/dsh-session-delete-ng
 Or pin a tag:
 
 ```text
-github:bingwenwen05-lab/dsh-session-delete-ng#v1.0.1
+github:bingwenwen05-lab/dsh-session-delete-ng#v1.0.2
 ```
 
 CLI (on a Web profile):
 
 ```bash
-dsh plugin --profile web add github:bingwenwen05-lab/dsh-session-delete-ng#v1.0.1
+dsh plugin --profile web add github:bingwenwen05-lab/dsh-session-delete-ng#v1.0.2
 ```
 
 ### From the release tarball
 
-Download `dsh-session-delete-ng-1.0.1.tgz` from [Releases](https://github.com/bingwenwen05-lab/dsh-session-delete-ng/releases) and point **Add plugin** at the local file, or:
+Download `dsh-session-delete-ng-1.0.2.tgz` from [Releases](https://github.com/bingwenwen05-lab/dsh-session-delete-ng/releases) and point **Add plugin** at the local file, or:
 
 ```bash
-dsh plugin --profile web add ./dsh-session-delete-ng-1.0.1.tgz
+dsh plugin --profile web add ./dsh-session-delete-ng-1.0.2.tgz
 ```
 
 ### npm
