@@ -126,3 +126,7 @@ npm test
 ## 许可与致谢
 
 MIT。原始设计、客户端文案与部分宿主逻辑来自 [GTilor/dsh-session-delete](https://github.com/GTilor/dsh-session-delete)（作者 lvguo，MIT）；本仓库在其 1.1.0 的基础上为 DSH 0.4 重写并精简。
+
+## 收录声明
+
+本项目授权 [DSH Plugin](https://dsh-plugin.org/) 收录本仓库并展示插件信息。

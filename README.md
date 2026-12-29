@@ -126,3 +126,7 @@ npm test
 ## License and credits
 
 MIT. The original design, client copy and parts of the host logic come from [GTilor/dsh-session-delete](https://github.com/GTilor/dsh-session-delete) (author lvguo, MIT). This repository rewrites and trims that work's 1.1.0 for DSH 0.4.
+
+## Listing statement
+
+This project authorizes [DSH Plugin](https://dsh-plugin.org/) to list this repository and display its plugin information.
