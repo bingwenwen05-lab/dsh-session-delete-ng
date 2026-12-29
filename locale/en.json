@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Delete session (0.4 rebuild)",
+    "description": "Adds a Delete session row to every session's ⋯ menu in the sidebar. It asks for confirmation, then uses the DSH 0.4 host delete API to remove the session together with its subagent sessions, local records and side data; the row greys out while the session is running. Deletion also cleans projection caches and spilled tool results and cannot be undone. Sessions stored in a shared SQLite database are not supported."
+  }
+}

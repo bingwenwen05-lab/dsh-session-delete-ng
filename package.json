@@ -1,0 +1,75 @@
+{
+  "name": "dsh-session-delete-ng",
+  "version": "1.0.0",
+  "description": "为 DeepSeek Harness 0.4 重写的侧栏会话删除插件：确认后调用宿主删除接口，一并清理子代理会话、投影缓存与 spill 残留。 A sidebar session deleter rebuilt for DeepSeek Harness 0.4, using the host deleteSession API.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "prepublishOnly": "npm test"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "bingwenwen05-lab"
+  },
+  "contributors": [
+    {
+      "name": "lvguo",
+      "url": "https://github.com/GTilor/dsh-session-delete"
+    }
+  ],
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "session",
+    "delete",
+    "dsh"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bingwenwen05-lab/dsh-session-delete-ng.git"
+  },
+  "homepage": "https://github.com/bingwenwen05-lab/dsh-session-delete-ng#readme",
+  "bugs": {
+    "url": "https://github.com/bingwenwen05-lab/dsh-session-delete-ng/issues"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./web-agents": "./web-agents.js",
+    "./client": "./client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "web-agents.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "README.zh.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "dsh": ">=0.4.0-rc.1 <0.5.0-0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-workspace",
+        "@deepseek-ai/dsh-client-locale"
+      ]
+    }
+  }
+}
