@@ -10,11 +10,11 @@ This project is a rewrite of the 0.4 support introduced by [GTilor/dsh-session-d
 
 | DSH version | Status |
 | --- | --- |
-| `0.4.0-rc.1` | ✅ Tested on a real install: the plugin loads, its client enters the boot manifest, and the delete route returns the expected result; 17 regression tests pass |
-| `>=0.4.0-rc.1 <0.5.0` | Supported (declared range) |
+| `0.4.0-rc.2` | ✅ Tested on a real install: the plugin is enabled, the sidebar menu and host deletion API both work, and deletes succeed; 17 regression tests pass |
+| `>=0.4.0-rc.2 <0.5.0` | Supported (on `0.4.0-rc.1`, stay on `1.0.2`) |
 | `<=0.3.x` | ❌ Not supported (keep using `dsh-session-delete-lite@1.1.0` or earlier) |
 
-> The original `dsh-session-delete-lite@1.0.4` declares support only up to `0.3.x`, so DSH 0.4 refuses to load it with an incompatible-version error. This plugin is the replacement for 0.4.
+> The original `dsh-session-delete-lite@1.0.4` declares support only up to `0.3.x`, so DSH 0.4 refuses to load it with an incompatible-version error. This plugin is the replacement for 0.4. Upgrading to 0.4.0-rc.2 needs no other change: the host delete API, session persistence capabilities, `webServer` routes and sidebar menu slot are all unchanged.
 
 ## Features
 
@@ -51,21 +51,21 @@ github:bingwenwen05-lab/dsh-session-delete-ng
 Or pin a tag:
 
 ```text
-github:bingwenwen05-lab/dsh-session-delete-ng#v1.0.2
+github:bingwenwen05-lab/dsh-session-delete-ng#v1.0.3
 ```
 
 CLI (on a Web profile):
 
 ```bash
-dsh plugin --profile web add github:bingwenwen05-lab/dsh-session-delete-ng#v1.0.2
+dsh plugin --profile web add github:bingwenwen05-lab/dsh-session-delete-ng#v1.0.3
 ```
 
 ### From the release tarball
 
-Download `dsh-session-delete-ng-1.0.2.tgz` from [Releases](https://github.com/bingwenwen05-lab/dsh-session-delete-ng/releases) and point **Add plugin** at the local file, or:
+Download `dsh-session-delete-ng-1.0.3.tgz` from [Releases](https://github.com/bingwenwen05-lab/dsh-session-delete-ng/releases) and point **Add plugin** at the local file, or:
 
 ```bash
-dsh plugin --profile web add ./dsh-session-delete-ng-1.0.2.tgz
+dsh plugin --profile web add ./dsh-session-delete-ng-1.0.3.tgz
 ```
 
 ### npm

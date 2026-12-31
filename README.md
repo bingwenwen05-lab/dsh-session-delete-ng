@@ -10,11 +10,11 @@
 
 | DSH 版本 | 状态 |
 | --- | --- |
-| `0.4.0-rc.1` | ✅ 已在本机实测：插件加载、客户端进入启动清单、删除接口返回正确结果；17 项回归测试通过 |
-| `>=0.4.0-rc.1 <0.5.0` | 声明支持 |
+| `0.4.0-rc.2` | ✅ 已在本机实测：插件正常启用，侧栏菜单与宿主删除接口均可用，删除会话成功；17 项回归测试通过 |
+| `>=0.4.0-rc.2 <0.5.0` | 声明支持（`0.4.0-rc.1` 请使用 `1.0.2`） |
 | `<=0.3.x` | ❌ 不支持（请继续用 `dsh-session-delete-lite@1.1.0` 或更早版本） |
 
-> 原来的 `dsh-session-delete-lite@1.0.4` 声明的兼容范围只到 `0.3.x`，在 DSH 0.4 上会被版本校验拒绝加载。本插件是给 0.4 用的替代品。
+> 原来的 `dsh-session-delete-lite@1.0.4` 声明的兼容范围只到 `0.3.x`，在 DSH 0.4 上会被版本校验拒绝加载。本插件是给 0.4 用的替代品。升级到 0.4.0-rc.2 后无需其他改动，宿主删除 API、会话持久化能力、`webServer` 路由和侧栏菜单插槽都保持不变。
 
 ## 功能
 
@@ -51,21 +51,21 @@ github:bingwenwen05-lab/dsh-session-delete-ng
 或固定到 tag：
 
 ```text
-github:bingwenwen05-lab/dsh-session-delete-ng#v1.0.2
+github:bingwenwen05-lab/dsh-session-delete-ng#v1.0.3
 ```
 
 命令行（退出桌面版后用 Web profile 示范）：
 
 ```bash
-dsh plugin --profile web add github:bingwenwen05-lab/dsh-session-delete-ng#v1.0.2
+dsh plugin --profile web add github:bingwenwen05-lab/dsh-session-delete-ng#v1.0.3
 ```
 
 ### 从 Release 安装包安装
 
-到 [Releases](https://github.com/bingwenwen05-lab/dsh-session-delete-ng/releases) 下载 `dsh-session-delete-ng-1.0.2.tgz`，在 **添加插件** 里填入本地路径，或：
+到 [Releases](https://github.com/bingwenwen05-lab/dsh-session-delete-ng/releases) 下载 `dsh-session-delete-ng-1.0.3.tgz`，在 **添加插件** 里填入本地路径，或：
 
 ```bash
-dsh plugin --profile web add ./dsh-session-delete-ng-1.0.2.tgz
+dsh plugin --profile web add ./dsh-session-delete-ng-1.0.3.tgz
 ```
 
 ### npm
